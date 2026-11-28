@@ -160,3 +160,13 @@ export const textToSqlArchitecture: ArchitectureDefinition = {
   ],
   defaultPath: ["user", "llm", "schema", "sql-gen", "database", "results", "summary"],
 };
+
+export const sampleSql = `SELECT
+  date_trunc('month', incurred_at) AS month,
+  SUM(amount) AS total_expenses,
+  SUM(amount) - LAG(SUM(amount))
+    OVER (ORDER BY date_trunc('month', incurred_at)) AS delta
+FROM expenses
+WHERE incurred_at >= date_trunc('month', CURRENT_DATE) - INTERVAL '1 month'
+GROUP BY 1
+ORDER BY 1;`;

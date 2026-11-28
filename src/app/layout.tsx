@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
-import { Navbar } from "@/components/layout/Navbar";
-import { PresentationControls } from "@/components/presentation/PresentationControls";
 import "./globals.css";
 
 const display = Space_Grotesk({
@@ -23,6 +21,7 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "Enterprise AI Architectures | Interactive Showcase",
   description:
     "Premium interactive demo of MCP, RAG, Text-to-SQL, and Hybrid Enterprise AI architectures for ERP copilots.",
@@ -38,9 +37,7 @@ export default function RootLayout({
       <body
         className={`${display.variable} ${body.variable} ${mono.variable} antialiased bg-atmosphere`}
       >
-        <Navbar />
-        <main>{children}</main>
-        <PresentationControls />
+        {children}
       </body>
     </html>
   );

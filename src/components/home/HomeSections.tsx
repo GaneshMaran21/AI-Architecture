@@ -2,14 +2,14 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { architectureList } from "@/lib/architectures";
+import type { ArchitectureDefinition } from "@/lib/architectures";
 import { ArchitectureCard } from "@/components/architecture/ArchitectureCard";
 import { ComparisonTable } from "@/components/comparison/ComparisonTable";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
 /** Below-the-fold home sections: preview cards + comparison teaser. */
-export function HomeSections() {
+export function HomeSections({ architectures }: { architectures: ArchitectureDefinition[] }) {
   return (
     <>
       <section className="relative bg-atmosphere px-4 py-28">
@@ -33,7 +33,7 @@ export function HomeSections() {
           </motion.div>
 
           <div className="grid gap-6 sm:grid-cols-2">
-            {architectureList.map((arch, i) => (
+            {architectures.map((arch, i) => (
               <ArchitectureCard key={arch.meta.id} architecture={arch} index={i} />
             ))}
           </div>
@@ -56,7 +56,7 @@ export function HomeSections() {
               Compare at a glance
             </h2>
           </motion.div>
-          <ComparisonTable />
+          <ComparisonTable architectures={architectures} />
           <div className="mt-12 flex justify-center">
             <Button asChild variant="outline" size="lg">
               <Link href="/compare">
@@ -68,24 +68,6 @@ export function HomeSections() {
         </div>
       </section>
 
-      <footer className="border-t border-white/6 px-4 py-10 text-center">
-        <p className="text-sm text-slate-400">
-          Designed &amp; built by{" "}
-          <a
-            href="https://portfolio-ganesh-12.vercel.app/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-cyan-300/90 transition-colors hover:text-cyan-200"
-          >
-            Ganesh Kumaran
-          </a>
-          <span className="text-slate-600"> · </span>
-          <span className="text-slate-500">Full Stack AI Engineer</span>
-        </p>
-        <p className="mt-2 text-xs text-slate-600">
-          Enterprise AI Architectures — Interactive Client Demo
-        </p>
-      </footer>
     </>
   );
 }

@@ -1,11 +1,11 @@
 "use client";
 
+import type { ArchitectureDefinition } from "@/lib/architectures";
 import { motion } from "framer-motion";
-import { architectureList } from "@/lib/architectures";
 import { ArchitectureCard } from "@/components/architecture/ArchitectureCard";
 import { NeuralBackground } from "@/components/home/NeuralBackground";
 
-export default function ArchitecturesPage() {
+export function ArchitectureSelection({ architectures }: { architectures: ArchitectureDefinition[] }) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-atmosphere pt-28 pb-20">
       <NeuralBackground particleCount={40} color="34, 211, 238" />
@@ -29,7 +29,7 @@ export default function ArchitecturesPage() {
         </motion.div>
 
         <div className="grid gap-6 sm:grid-cols-2">
-          {architectureList.map((arch, i) => (
+          {architectures.map((arch, i) => (
             <ArchitectureCard key={arch.meta.id} architecture={arch} index={i} />
           ))}
         </div>

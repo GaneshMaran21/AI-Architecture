@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import type { ArchitectureDefinition, HybridBranch } from "@/lib/architectures";
+import type { ArchitectureDefinition, ExampleQuestion, HybridBranch } from "@/lib/architectures";
 import {
   buildFlowPath,
   resolveMcpTool,
@@ -26,6 +26,8 @@ import { RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 
 interface ArchitectureViewerProps {
   architecture: ArchitectureDefinition;
+  exampleQuestions: ExampleQuestion[];
+  sampleSql?: string;
 }
 
 /** Per-step delay — snappy enough that the flow never feels hung. */
@@ -34,7 +36,7 @@ const HOLD_MS = 380;
 const INTRO_DELAY_MS = 400;
 
 /** Full-screen interactive architecture canvas with request-flow animation. */
-export function ArchitectureViewer({ architecture }: ArchitectureViewerProps) {
+export function ArchitectureViewer({ architecture, exampleQuestions, sampleSql }: ArchitectureViewerProps) {
   const { meta, nodes, edges } = architecture;
   const containerRef = useRef<HTMLDivElement>(null);
   const flowTokenRef = useRef(0);
@@ -132,7 +134,7 @@ export function ArchitectureViewer({ architecture }: ArchitectureViewerProps) {
   const playFlow = useCallback(
     async (question: string) => {
       const token = ++flowTokenRef.current;
-      const route = routeQuestion(question);
+      const route = routeQuestion(question, exampleQuestions);
       setQuestion(question, route.reason);
       setFlowPlaying(true);
       setSqlVisible(false);
@@ -196,6 +198,7 @@ export function ArchitectureViewer({ architecture }: ArchitectureViewerProps) {
       if (held) setFlowPlaying(false);
     },
     [
+      exampleQuestions,
       edges,
       meta.id,
       setActiveEdges,
@@ -209,13 +212,9 @@ export function ArchitectureViewer({ architecture }: ArchitectureViewerProps) {
   // Auto-play once per architecture (canceled on unmount / architecture change).
   useEffect(() => {
     const t = window.setTimeout(() => {
-      playFlow(
-        meta.id === "rag"
-          ? "Find our safety policy."
-          : meta.id === "text-to-sql"
-            ? "Compare this month's expenses."
-            : "How many labourers are present today?",
-      );
+      const question = exampleQuestions.find((item) => item.architecture === meta.id)
+        ?? exampleQuestions[0];
+      if (question) void playFlow(question.text);
     }, INTRO_DELAY_MS);
 
     return () => {
@@ -285,6 +284,7 @@ export function ArchitectureViewer({ architecture }: ArchitectureViewerProps) {
         </div>
 
         <QuestionInput
+          exampleQuestions={exampleQuestions}
           onSubmit={playFlow}
           isPlaying={isFlowPlaying}
           accentColor={meta.color}
@@ -384,7 +384,7 @@ export function ArchitectureViewer({ architecture }: ArchitectureViewerProps) {
 
             {meta.id === "text-to-sql" && (
               <div className="absolute bottom-0 left-1/2 z-30 w-[min(480px,90%)] -translate-x-1/2">
-                <SqlPreview visible={sqlVisible} />
+                {sampleSql && <SqlPreview visible={sqlVisible} sql={sampleSql} />}
               </div>
             )}
           </div>

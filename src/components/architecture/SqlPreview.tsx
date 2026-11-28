@@ -2,22 +2,13 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 
-const SAMPLE_SQL = `SELECT
-  date_trunc('month', incurred_at) AS month,
-  SUM(amount) AS total_expenses,
-  SUM(amount) - LAG(SUM(amount))
-    OVER (ORDER BY date_trunc('month', incurred_at)) AS delta
-FROM expenses
-WHERE incurred_at >= date_trunc('month', CURRENT_DATE) - INTERVAL '1 month'
-GROUP BY 1
-ORDER BY 1;`;
-
 interface SqlPreviewProps {
   visible: boolean;
+  sql: string;
 }
 
 /** Animated code editor showing generated Text-to-SQL output. */
-export function SqlPreview({ visible }: SqlPreviewProps) {
+export function SqlPreview({ visible, sql }: SqlPreviewProps) {
   return (
     <AnimatePresence>
       {visible && (
@@ -37,7 +28,7 @@ export function SqlPreview({ visible }: SqlPreviewProps) {
             </span>
           </div>
           <pre className="overflow-x-auto p-4 text-[11px] leading-relaxed text-orange-100/90">
-            <Typewriter text={SAMPLE_SQL} />
+            <Typewriter text={sql} />
           </pre>
         </motion.div>
       )}
