@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { architectureList } from "@/lib/architectures";
+import type { ArchitectureDefinition } from "@/lib/architectures";
 import { cn } from "@/lib/utils";
 
 const metrics = [
@@ -38,12 +38,12 @@ function ScoreBar({ value, color }: { value: number; color: string }) {
 }
 
 /** Expandable architecture comparison across cost, latency, security, etc. */
-export function ComparisonTable() {
+export function ComparisonTable({ architectures }: { architectures: ArchitectureDefinition[] }) {
   const [expanded, setExpanded] = useState<string | null>("hybrid");
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-4">
-      {/* Desktop header */}
+      <p className="px-5 text-sm text-slate-400">Illustrative ratings for discussion.</p>
       <div className="hidden grid-cols-[1.4fr_repeat(6,1fr)] gap-3 px-5 text-[11px] uppercase tracking-wider text-slate-500 md:grid">
         <span>Architecture</span>
         {metrics.map((m) => (
@@ -51,7 +51,7 @@ export function ComparisonTable() {
         ))}
       </div>
 
-      {architectureList.map((arch, i) => {
+      {architectures.map((arch, i) => {
         const open = expanded === arch.meta.id;
         return (
           <motion.div

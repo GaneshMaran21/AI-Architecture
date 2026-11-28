@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Send, Sparkles } from "lucide-react";
-import { exampleQuestions } from "@/lib/architectures";
+import type { ExampleQuestion } from "@/lib/architectures";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface QuestionInputProps {
+  exampleQuestions: ExampleQuestion[];
   onSubmit: (question: string) => void;
   isPlaying?: boolean;
   accentColor: string;
@@ -16,6 +17,7 @@ interface QuestionInputProps {
 
 /** Demo question bar that drives architecture flow animations. */
 export function QuestionInput({
+  exampleQuestions,
   onSubmit,
   isPlaying,
   accentColor,
@@ -29,7 +31,7 @@ export function QuestionInput({
       setHint((h) => (h + 1) % exampleQuestions.length);
     }, 5000);
     return () => clearInterval(id);
-  }, []);
+  }, [exampleQuestions.length]);
 
   const submit = () => {
     if (!value.trim()) return;

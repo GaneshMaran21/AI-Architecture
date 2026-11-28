@@ -130,7 +130,7 @@ export function NodeDetailPanel({ node, accentColor }: NodeDetailPanelProps) {
                   Typical Latency
                 </h3>
                 <p className="font-[family-name:var(--font-mono)] text-lg text-cyan-300">
-                  {node.latency}
+                  {node.latency} (illustrative)
                 </p>
               </section>
 

@@ -1,10 +1,11 @@
 "use client";
 
+import type { ArchitectureDefinition } from "@/lib/architectures";
 import { motion } from "framer-motion";
 import { ComparisonTable } from "@/components/comparison/ComparisonTable";
 import { NeuralBackground } from "@/components/home/NeuralBackground";
 
-export default function ComparePage() {
+export function ComparisonView({ architectures }: { architectures: ArchitectureDefinition[] }) {
   return (
     <div className="relative min-h-screen overflow-hidden bg-atmosphere pt-28 pb-20">
       <NeuralBackground particleCount={36} color="168, 85, 247" />
@@ -26,7 +27,7 @@ export default function ComparePage() {
             scalability, maintenance, and security side by side.
           </p>
         </motion.div>
-        <ComparisonTable />
+        <ComparisonTable architectures={architectures} />
       </div>
     </div>
   );

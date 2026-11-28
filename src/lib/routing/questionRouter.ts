@@ -1,8 +1,4 @@
-import {
-  exampleQuestions,
-  type ArchitectureId,
-  type HybridBranch,
-} from "@/lib/architectures";
+import type { ArchitectureId, ExampleQuestion, HybridBranch } from "@/lib/architectures";
 
 export interface RouteResult {
   architecture: ArchitectureId;
@@ -16,7 +12,7 @@ export interface RouteResult {
  * Lightweight keyword router that maps natural-language demo questions
  * to the correct architecture / hybrid branch for storytelling animations.
  */
-export function routeQuestion(raw: string): RouteResult {
+export function routeQuestion(raw: string, exampleQuestions: ExampleQuestion[]): RouteResult {
   const q = raw.trim().toLowerCase();
   if (!q) {
     return {

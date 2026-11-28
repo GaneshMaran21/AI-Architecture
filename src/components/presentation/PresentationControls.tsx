@@ -3,13 +3,13 @@
 import { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { architectureList } from "@/lib/architectures";
+import type { ArchitectureMeta } from "@/lib/architectures";
 import { useArchitectureStore } from "@/store/useArchitectureStore";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 
 /** Cinematic presentation controls for live client demos. */
-export function PresentationControls() {
+export function PresentationControls({ architectures }: { architectures: ArchitectureMeta[] }) {
   const presentationMode = useArchitectureStore((s) => s.presentationMode);
   const presentationIndex = useArchitectureStore((s) => s.presentationIndex);
   const setPresentationIndex = useArchitectureStore((s) => s.setPresentationIndex);
@@ -22,19 +22,20 @@ export function PresentationControls() {
       if (e.key === "Escape") setPresentationMode(false);
       if (e.key === "ArrowRight" || e.key === " ") {
         e.preventDefault();
-        const next = Math.min(architectureList.length - 1, presentationIndex + 1);
+        const next = Math.min(architectures.length - 1, presentationIndex + 1);
         setPresentationIndex(next);
-        router.push(`/architectures/${architectureList[next].meta.id}`);
+        router.push(`/architectures/${architectures[next].id}`);
       }
       if (e.key === "ArrowLeft") {
         const prev = Math.max(0, presentationIndex - 1);
         setPresentationIndex(prev);
-        router.push(`/architectures/${architectureList[prev].meta.id}`);
+        router.push(`/architectures/${architectures[prev].id}`);
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [
+    architectures,
     presentationMode,
     presentationIndex,
     router,
@@ -58,26 +59,26 @@ export function PresentationControls() {
             onClick={() => {
               const prev = Math.max(0, presentationIndex - 1);
               setPresentationIndex(prev);
-              router.push(`/architectures/${architectureList[prev].meta.id}`);
+              router.push(`/architectures/${architectures[prev].id}`);
             }}
           >
             <ChevronLeft className="h-4 w-4" />
           </Button>
 
           <div className="flex items-center gap-2 px-2">
-            {architectureList.map((a, i) => (
+            {architectures.map((a, i) => (
               <button
-                key={a.meta.id}
+                key={a.id}
                 type="button"
-                aria-label={a.meta.name}
+                aria-label={a.name}
                 onClick={() => {
                   setPresentationIndex(i);
-                  router.push(`/architectures/${a.meta.id}`);
+                  router.push(`/architectures/${a.id}`);
                 }}
                 className="h-2 w-2 rounded-full transition-all"
                 style={{
-                  background: i === presentationIndex ? a.meta.color : "rgba(148,163,184,0.35)",
-                  boxShadow: i === presentationIndex ? `0 0 10px ${a.meta.color}` : undefined,
+                  background: i === presentationIndex ? a.color : "rgba(148,163,184,0.35)",
+                  boxShadow: i === presentationIndex ? `0 0 10px ${a.color}` : undefined,
                   transform: i === presentationIndex ? "scale(1.4)" : undefined,
                 }}
               />
@@ -85,17 +86,17 @@ export function PresentationControls() {
           </div>
 
           <span className="hidden min-w-[140px] text-center text-xs text-slate-300 sm:block">
-            {architectureList[presentationIndex]?.meta.shortName}
+            {architectures[presentationIndex]?.shortName}
           </span>
 
           <Button
             size="icon"
             variant="ghost"
-            disabled={presentationIndex >= architectureList.length - 1}
+            disabled={presentationIndex >= architectures.length - 1}
             onClick={() => {
-              const next = Math.min(architectureList.length - 1, presentationIndex + 1);
+              const next = Math.min(architectures.length - 1, presentationIndex + 1);
               setPresentationIndex(next);
-              router.push(`/architectures/${architectureList[next].meta.id}`);
+              router.push(`/architectures/${architectures[next].id}`);
             }}
           >
             <ChevronRight className="h-4 w-4" />

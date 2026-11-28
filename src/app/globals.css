@@ -228,3 +228,138 @@ body.presentation-mode .hide-in-presentation {
 .flow-edge-dash {
   animation: flow-dash 0.55s linear infinite;
 }
+
+.access-input {
+  @apply rounded-lg border border-white/15 bg-slate-950/70 px-3 py-2 text-white outline-none focus:border-cyan-400;
+}
+
+.access-button {
+  @apply rounded-lg bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-cyan-200 disabled:opacity-50;
+}
+
+.access-screen {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(1rem, 5vw, 4.5rem);
+  background:
+    radial-gradient(ellipse at 12% 16%, #132343 0%, transparent 52%),
+    radial-gradient(ellipse at 83% 85%, #181138 0%, transparent 42%),
+    #05070e;
+}
+
+.access-screen-shell {
+  display: grid;
+  width: min(100%, 68rem);
+  overflow: hidden;
+  border: 1px solid #23314d;
+  border-radius: 1.75rem;
+  background: #0b101d;
+  box-shadow: 0 28px 90px #0009;
+}
+
+.access-art {
+  position: relative;
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 2.75rem);
+  background: #070e22;
+}
+
+.access-art::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #070e22aa 0%, #070e2211 42%, #070e22ed 100%);
+  content: "";
+}
+
+.access-art-grid {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(#8db4ff19 1px, transparent 1px),
+    linear-gradient(90deg, #8db4ff19 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  mask-image: radial-gradient(ellipse at 50% 53%, #0009, transparent 74%);
+}
+
+.access-art-brand,
+.access-art-title {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.access-art-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e6edff;
+}
+
+.access-panel {
+  display: flex;
+  align-items: center;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  background: linear-gradient(145deg, #111b2e, #0a0f1d 80%);
+}
+
+.access-sign-in-form .access-input {
+  min-height: 3rem;
+  border-color: #344564;
+  background: #080e1b;
+}
+
+.access-sign-in-form .access-input:focus {
+  border-color: #7dd3fc;
+  box-shadow: 0 0 0 2px #7dd3fc33;
+}
+
+.access-sign-in-form .access-button {
+  min-height: 3rem;
+  background: #91dcfb;
+}
+
+.access-sign-in-form .access-button:hover:enabled {
+  background: #bcecff;
+}
+
+@media (max-width: 767px) {
+  .access-art { display: none; }
+}
+
+@media (min-width: 768px) {
+  .access-screen-shell {
+    grid-template-columns: 1.14fr 1fr;
+    min-height: 37rem;
+  }
+  .access-art {
+    border-right: 1px solid #23314d;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+
+.architecture-artwork {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 27% 25%, #132b62 0%, transparent 64%),
+    radial-gradient(ellipse at 80% 82%, #251b4d 0%, transparent 63%),
+    #070e22;
+}

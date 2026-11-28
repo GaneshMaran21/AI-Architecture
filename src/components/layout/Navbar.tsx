@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import {
   GitCompareArrows,
   Layers,
+  Mail,
   Presentation,
   Sparkles,
   X,
@@ -13,7 +14,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { useArchitectureStore } from "@/store/useArchitectureStore";
-import { architectureList } from "@/lib/architectures";
+import type { ArchitectureMeta } from "@/lib/architectures";
 import { useEffect } from "react";
 
 const links = [
@@ -23,7 +24,7 @@ const links = [
 ];
 
 /** Top navigation with glassmorphism and presentation-mode toggle. */
-export function Navbar() {
+export function Navbar({ architectures }: { architectures: ArchitectureMeta[] }) {
   const pathname = usePathname();
   const router = useRouter();
   const presentationMode = useArchitectureStore((s) => s.presentationMode);
@@ -39,9 +40,9 @@ export function Navbar() {
   useEffect(() => {
     const match = pathname.match(/\/architectures\/([^/]+)/);
     if (!match) return;
-    const idx = architectureList.findIndex((a) => a.meta.id === match[1]);
+    const idx = architectures.findIndex((a) => a.id === match[1]);
     if (idx >= 0) setPresentationIndex(idx);
-  }, [pathname, setPresentationIndex]);
+  }, [architectures, pathname, setPresentationIndex]);
 
   if (presentationMode) {
     return (
@@ -112,22 +113,31 @@ export function Navbar() {
           })}
         </div>
 
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => {
-            setPresentationMode(true);
-            const onArch = pathname.match(/\/architectures\/([^/]+)/);
-            if (!onArch) {
-              setPresentationIndex(3);
-              router.push("/architectures/hybrid");
-            }
-          }}
-          className="gap-1.5"
-        >
-          <Presentation className="h-3.5 w-3.5" />
-          <span className="hidden sm:inline">Present</span>
-        </Button>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+          <Button asChild size="sm" variant="ghost" className="gap-1.5 text-sky-200">
+            <Link href="/#contact">
+              <Mail className="hidden h-4 w-4 min-[360px]:block" aria-hidden="true" />
+              Contact
+            </Link>
+          </Button>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => {
+              setPresentationMode(true);
+              const onArch = pathname.match(/\/architectures\/([^/]+)/);
+              if (!onArch) {
+                setPresentationIndex(3);
+                router.push("/architectures/hybrid");
+              }
+            }}
+            className="gap-1.5"
+            aria-label="Present"
+          >
+            <Presentation className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">Present</span>
+          </Button>
+        </div>
       </div>
     </motion.nav>
   );
